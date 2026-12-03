@@ -457,3 +457,6 @@ Bluesky
   * Lexicons : https://pdsls.dev/at://did:plc:4v4y5r3lwsbtmsxhile2ljac/com.atproto.lexicon.schema?reverse=true
   * App Passwords : https://bsky.app/settings/app-passwords
   * Support de _standard.site_ : https://atproto.com/blog/standard-site-bluesky-timeline
+
+Articles d'autres bloggers :
+  * [Mon blog Hugo sur AT Protocol : ce que l'article de Julien ne vous dit pas](https://blog.zwindler.fr/2026/12/03/blog-at-protocol-standard-site-sequoia/) par [Denis Germain](https://blog.zwindler.fr)
