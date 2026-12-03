@@ -1,5 +1,6 @@
 ---
 date: 2026-09-07
+lastmod: 2026-12-03
 title: "Mon site sur AT Proto avec standard.site"
 slug: mon-site-sur-at-proto-avec-standard-site
 tags:
@@ -370,7 +371,7 @@ J'ai choisi la deuxième option, en modifiant mon `layout/meta.html` pour y ajou
 <!-- AT Proto URI standard.site -->
 {{ with .Page.Params.atUri }}
 <link rel="site.standard.document" href="{{ safeURL . }}">
-{{ . }}
+{{ end }}
 ```
 
 > Cette injection implique que la publication se fait en 2 étapes. On publie le _Document_ sur le PDS en premier, puis l'article sur le site web avec l'URI AT Proto pour créer le lien inverse.
