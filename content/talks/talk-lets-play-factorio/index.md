@@ -8,6 +8,9 @@ tags:
   - Basics
 hasGallery: true
 events:
+  - name: Devfest Dijon 2026
+    date: 2026-12-04
+    feedbacks_url: https://openfeedback.io/REZoKDvQxTFutVghGlZJ/2026-12-04/cmqeyn80f00cp01qf1kkt1h53
   - name: Codeurs en Seine 2026
     date: 2026-11-19
     feedbacks_url: https://openfeedback.io/codeursenseine2026/2026-11-19/d9rbttj1gW8ZatvlLFyk
@@ -85,6 +88,7 @@ J'ai aussi utilisé quelques outils :
 ## Sauvegarde
 
 Je mets à disposition mes fichiers de sauvegarde à télécharger ici :
+* Sauvegarde de la session de DevFest Dijon 2026 : [devfest-dijon-2026.zip](devfest-dijon-2026.zip)
 * Sauvegarde de la session de Codeurs en Seine 2026 : [codeurs-en-seine-2026.zip](codeurs-en-seine-2026.zip)
 * Sauvegarde de la session de Riviera Dev 2026 : [riviera-dev-2026.zip](riviera-dev-2026.zip)
 * Sauvegarde de la session de Breizhcamp 2026 : [breizhcamp-2026.zip](breizhcamp-2026.zip)
