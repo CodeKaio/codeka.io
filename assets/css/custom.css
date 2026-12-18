@@ -418,3 +418,117 @@ blockquote.alert::before{
 .article-translations {
     margin-bottom: 1rem;
 }
+
+/* CV page */
+.cv-header {
+    margin-bottom: 2rem;
+}
+
+.cv-headline {
+    font-size: 1.05rem;
+    color: var(--list-color);
+    margin: 0.5rem 0 1rem 0;
+}
+
+.cv-meta,
+.cv-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0.4rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    color: var(--date-color);
+    font-size: 0.95rem;
+}
+
+.cv-section {
+    margin-bottom: 2rem;
+}
+
+.cv-section h2 {
+    border-bottom: 2px solid var(--table-border-color);
+    padding-bottom: 0.3rem;
+}
+
+.cv-position {
+    margin-bottom: 1.4rem;
+}
+
+.cv-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+}
+
+.cv-item-title {
+    margin: 0;
+    font-size: 1.05rem;
+}
+
+.cv-item-sub {
+    color: var(--list-color);
+    font-weight: normal;
+    font-size: 0.95rem;
+}
+
+.cv-period {
+    color: var(--date-color);
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.cv-badge {
+    background-color: var(--link-color);
+    color: #fff;
+    border-radius: 1rem;
+    padding: 0.05rem 0.5rem;
+    font-size: 0.75rem;
+    margin-left: 0.4rem;
+}
+
+.cv-desc p {
+    margin: 0.4rem 0;
+}
+
+.cv-chips {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.cv-chips li {
+    background-color: var(--code-background-color);
+    color: var(--text-color);
+    border-radius: 1rem;
+    padding: 0.15rem 0.7rem;
+    font-size: 0.85rem;
+}
+
+.cv-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.cv-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    padding: 0.3rem 0;
+}
+
+.cv-footer {
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--table-border-color);
+    font-size: 0.85rem;
+    color: var(--date-color);
+}

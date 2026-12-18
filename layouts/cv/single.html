@@ -1,0 +1,129 @@
+{{ define "main" -}}
+{{ $cv := hugo.Data.cv -}}
+{{ $params := .Site.Params -}}
+{{ $name := .Site.Title -}}
+{{ with $cv.profile.givenName }}{{ $name = printf "%s %s" . $cv.profile.familyName }}{{ end }}
+<div class="post cv">
+  <header class="cv-header">
+    <h1 class="title">{{ $name }}</h1>
+    {{ with $cv.profile.headline }}<p class="cv-headline">{{ . }}</p>{{ end }}
+    <ul class="cv-meta">
+      {{ with $cv.location }}<li>{{ .locality }}{{ with .region }}, {{ . }}{{ end }}{{ with .country }}, {{ . }}{{ end }}</li>{{ end }}
+      {{ with $cv.profile.preferredWorkplace }}<li>{{ delimit . ", " }}</li>{{ end }}
+    </ul>
+    <ul class="cv-contact">
+      {{ with $params.email_url }}<li><a href="{{ . }}">Email</a></li>{{ end }}
+      {{ with $params.github_url }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
+      {{ with $params.linkedin_url }}<li><a href="{{ . }}">LinkedIn</a></li>{{ end }}
+      {{ with $params.bluesky_url }}<li><a href="{{ . }}">Bluesky</a></li>{{ end }}
+      {{ with $params.mastodon_url }}<li><a href="{{ . }}">Mastodon</a></li>{{ end }}
+      <li><a href="{{ "index.xml" | relURL }}">RSS</a></li>
+      <li><a href="{{ "cv.pdf" | relURL }}">PDF</a></li>
+    </ul>
+  </header>
+
+  {{ with $cv.profile.about }}
+  <section class="cv-section">
+    <h2>À propos</h2>
+    <div class="cv-about">{{ . | markdownify }}</div>
+  </section>
+  {{ end }}
+
+  {{ with $cv.positions }}
+  <section class="cv-section">
+    <h2>Expériences professionnelles</h2>
+    {{ range . }}
+    <article class="cv-position">
+      <div class="cv-item-head">
+        <h3 class="cv-item-title">{{ .title }}{{ with .company }} <span class="cv-item-sub">{{ . }}</span>{{ end }}</h3>
+        <span class="cv-period">{{ .period }}{{ if .current }}<span class="cv-badge">actuel</span>{{ end }}</span>
+      </div>
+      {{ with .description }}<div class="cv-desc">{{ . | markdownify }}</div>{{ end }}
+      {{ with .skills }}<ul class="cv-chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+    </article>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ with $cv.education }}
+  <section class="cv-section">
+    <h2>Formation</h2>
+    {{ range . }}
+    {{ $item := . }}
+    <article class="cv-position">
+      <div class="cv-item-head">
+        <h3 class="cv-item-title">{{ $item.institution }}{{ with $item.degree }} <span class="cv-item-sub">{{ . }}{{ with $item.fieldOfStudy }}, {{ . }}{{ end }}</span>{{ end }}</h3>
+        <span class="cv-period">{{ $item.period }}</span>
+      </div>
+      {{ with $item.description }}<div class="cv-desc">{{ . | markdownify }}</div>{{ end }}
+    </article>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ with $cv.certifications }}
+  <section class="cv-section">
+    <h2>Certifications</h2>
+    <ul class="cv-list">
+      {{ range . }}
+      <li>
+        <span class="cv-item-title">{{ if .credentialUrl }}<a href="{{ .credentialUrl }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</span>
+        {{ with .issuer }}<span class="cv-item-sub">{{ . }}</span>{{ end }}
+        <span class="cv-period">{{ .issuedFormatted }}{{ with .expiresFormatted }}, valable jusqu'à {{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with $cv.skills }}
+  <section class="cv-section">
+    <h2>Compétences</h2>
+    <ul class="cv-chips">{{ range . }}<li>{{ .name }}</li>{{ end }}</ul>
+  </section>
+  {{ end }}
+
+  {{ with $cv.languages }}
+  <section class="cv-section">
+    <h2>Langues</h2>
+    <ul class="cv-list">
+      {{ range . }}<li><strong>{{ .language }}</strong> <span class="cv-item-sub">{{ .proficiency }}</span></li>{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ with $cv.volunteering }}
+  <section class="cv-section">
+    <h2>Bénévolat</h2>
+    {{ range . }}
+    <article class="cv-position">
+      <div class="cv-item-head">
+        <h3 class="cv-item-title">{{ .role }}{{ with .organization }} <span class="cv-item-sub">{{ . }}</span>{{ end }}</h3>
+        <span class="cv-period">{{ .period }}</span>
+      </div>
+      {{ with .description }}<div class="cv-desc">{{ . | markdownify }}</div>{{ end }}
+    </article>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  {{ with $cv.publications }}
+  <section class="cv-section">
+    <h2>Publications</h2>
+    {{ range . }}
+    <article class="cv-position">
+      <div class="cv-item-head">
+        <h3 class="cv-item-title">{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}{{ with .publisher }} <span class="cv-item-sub">{{ . }}</span>{{ end }}</h3>
+        <span class="cv-period">{{ .publishedFormatted }}</span>
+      </div>
+      {{ with .description }}<div class="cv-desc">{{ . | markdownify }}</div>{{ end }}
+    </article>
+    {{ end }}
+  </section>
+  {{ end }}
+
+  <footer class="cv-footer">
+    <p>Cette page est générée à partir de mes données publiées sur AT&nbsp;Protocol (<a href="https://pdsls.dev/at://{{ $cv.did }}" rel="me">{{ $cv.did }}</a>), récupérées le {{ time $cv.fetchedAt | time.Format ":date_long" }}.</p>
+  </footer>
+</div>
+{{- end }}
