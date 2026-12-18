@@ -2,7 +2,10 @@ module scripts
 
 go 1.26
 
-require github.com/bluesky-social/indigo v0.0.0-20260520161040-0eb7e0ea71bc
+require (
+	github.com/bluesky-social/indigo v0.0.0-20260520161040-0eb7e0ea71bc
+	github.com/phpdave11/gofpdf v1.4.3
+)
 
 require (
 	github.com/earthboundkid/versioninfo/v2 v2.24.1 // indirect

@@ -20,15 +20,28 @@ dir = "scripts"
 tools.go = "1.26"
 run = "go run plausible_fetch.go -site codeka.io -range all -out ../data/plausible-stats/visits.json"
 
+[tasks.fetch-cv-data]
+description = 'Fetch CV and positions data from AT Protocol'
+dir = "scripts"
+tools.go = "1.26"
+run = "go run fetch_cv.go -did did:plc:a27wdjlmq3ebx4v5f2jpzvsk -out ../data/cv.json -positions-out ../data/positions.json"
+
 [tasks.fetch-bluesky-stats]
 description = 'Fetch data from bluesky'
 dir = "scripts"
 tools.go = "1.26"
 run = "go mod tidy && go run bluesky_stats.go"
 
+[tasks.generate-cv-pdf]
+description = 'Génère le PDF du CV depuis data/cv.json'
+depends = ['fetch-cv-data']
+dir = "scripts"
+tools.go = "1.26"
+run = "go run ./cvpdf -in ../data/cv.json -out ../static/cv.pdf"
+
 [tasks.build]
 description = "Build le site avec Hugo"
-depends = ['fetch-views-data']
+depends = ['fetch-views-data', 'fetch-cv-data', 'generate-cv-pdf']
 run = "hugo build hugo --gc --minify --cleanDestinationDir --destination public"
 depends_post = ["post-build"]
 
@@ -59,18 +72,12 @@ run = '''
 sed -i '/^---$/,/^---$/b;/^```$/,/^```$/b;s/ \([;?:!]\)/\ \1/g' content/posts/**/*.md
 '''
 
-[tasks."new-tech-watch-post"]
-description = "Crée un nouveau post de veille"
-usage = '''
-arg "<date>" help="Date de publication du post"
-'''
-run = "hugo new content posts/${usage_date}-mi-veille -k veille"
 
 [tasks."clever:preview"]
 description = "Déploie une preview Clever Cloud et ouvre l'URL"
 tools.node = "latest"
 tools."npm:clever-tools" = "latest"
-depends = ['fetch-views-data']
+depends = ['fetch-views-data', 'fetch-cv-data', 'generate-cv-pdf']
 run = "clever deploy --alias preview --force && clever open --alias preview"
 
 [tasks."clever:deploy"]
